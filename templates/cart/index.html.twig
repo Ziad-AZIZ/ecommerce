@@ -1,0 +1,35 @@
+{% extends 'base.html.twig' %}
+{% block title %}Cart{% endblock %}
+{% block body %}
+<h1 class="mb-4">Shopping Cart</h1>
+{% if items is empty %}
+    <div class="alert alert-info">Your cart is empty. <a href="{{ path('app_home') }}">Continue shopping</a></div>
+{% else %}
+<div class="row">
+    <div class="col-md-8">
+        <table class="table">
+            <thead><tr><th>Product</th><th>Price</th><th>Qty</th><th>Subtotal</th><th></th></tr></thead>
+            <tbody>
+                {% for item in items %}
+                <tr>
+                    <td>{{ item.product.name }}</td>
+                    <td>${{ item.price }}</td>
+                    <td>{{ item.quantity }}</td>
+                    <td>${{ item.subtotal }}</td>
+                    <td><a href="{{ path('app_cart_remove', {id: item.product.id}) }}" class="btn btn-sm btn-danger">Remove</a></td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    <div class="col-md-4">
+        <div class="card p-3">
+            <h5>Order Summary</h5>
+            <hr>
+            <div class="d-flex justify-content-between"><span>Total</span><strong>${{ total }}</strong></div>
+            <button class="btn btn-dark mt-3 w-100">Checkout</button>
+        </div>
+    </div>
+</div>
+{% endif %}
+{% endblock %}
